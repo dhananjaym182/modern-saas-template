@@ -258,9 +258,9 @@ export default function LandingPage() {
             variants={staggerContainer}
             initial="initial"
             animate="animate"
-            className="grid lg:grid-cols-2 gap-12 items-center"
+            className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center min-h-[500px]"
           >
-            <motion.div variants={fadeInUp}>
+            <motion.div variants={fadeInUp} className="order-2 lg:order-1">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6" style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
                 <SparklesIcon /> AI-Powered SEO Writer
               </div>
@@ -284,9 +284,9 @@ export default function LandingPage() {
 
             <motion.div
               variants={fadeInUp}
-              className="relative"
+              className="relative order-1 lg:order-2 flex justify-center lg:justify-end"
             >
-              <div className="relative rounded-2xl overflow-hidden border glow-effect" style={{ borderColor: '#27272a', backgroundColor: '#12121a', padding: '1rem' }}>
+              <div className="relative rounded-2xl overflow-hidden border glow-effect w-full max-w-md lg:max-w-none" style={{ borderColor: '#27272a', backgroundColor: '#12121a', padding: '1rem' }}>
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#ef4444' }} />
                   <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#eab308' }} />
