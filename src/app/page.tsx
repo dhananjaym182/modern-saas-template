@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, ArrowRight, Play, ChevronDown, Check, Star } from "lucide-react";
-import { clsx } from "clsx";
+import { cn } from "@/lib/utils";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -181,16 +181,16 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0a0a0f' }}>
+    <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50" style={{ backdropFilter: 'blur(24px)', backgroundColor: 'rgba(10, 10, 15, 0.8)' }}>
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="container">
-          <div className="flex items-center justify-between" style={{ height: '5rem' }}>
+          <div className="flex items-center justify-between h-16 md:h-20">
             <a href="#" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)' }}>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-accent-secondary flex items-center justify-center">
                 <span className="text-white font-bold text-lg">W</span>
               </div>
-              <span className="font-bold text-xl" style={{ color: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>wp-auto-blogger</span>
+              <span className="font-outfit font-bold text-xl text-foreground">wp-auto-blogger</span>
             </a>
 
             <div className="hidden md:flex items-center gap-8">
@@ -198,8 +198,7 @@ export default function LandingPage() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="transition-colors"
-                  style={{ color: '#94a3b8' }}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {link.label}
                 </a>
@@ -213,8 +212,7 @@ export default function LandingPage() {
             </div>
 
             <button
-              className="md:hidden"
-              style={{ color: '#f8fafc' }}
+              className="md:hidden text-foreground"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -227,16 +225,14 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="md:hidden"
-            style={{ backgroundColor: '#12121a', borderBottom: '1px solid #27272a' }}
+            className="md:hidden bg-card border-b border-border"
           >
             <div className="container py-4 flex flex-col gap-4">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="transition-colors py-2"
-                  style={{ color: '#94a3b8' }}
+                  className="text-muted-foreground hover:text-foreground transition-colors py-2"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.label}
@@ -252,7 +248,7 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="section pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(16, 185, 129, 0.05), transparent)' }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
         <div className="container relative">
           <motion.div
             variants={staggerContainer}
@@ -261,15 +257,15 @@ export default function LandingPage() {
             className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center min-h-[500px]"
           >
             <motion.div variants={fadeInUp} className="order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6" style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-6">
                 <SparklesIcon /> AI-Powered SEO Writer
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 font-outfit text-foreground">
                 Write SEO Content.{" "}
                 <span className="gradient-text">Publish to WordPress.</span>{" "}
                 Rank Higher.
               </h1>
-              <p className="text-xl mb-8 max-w-xl" style={{ color: '#94a3b8' }}>
+              <p className="text-xl text-muted-foreground mb-8 max-w-xl">
                 Stop spending hours writing blog posts. Our AI writes SEO-optimized content and auto-publishes directly to your WordPress site. Save 10+ hours per week while ranking on page 1.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -286,53 +282,53 @@ export default function LandingPage() {
               variants={fadeInUp}
               className="relative order-1 lg:order-2 flex justify-center lg:justify-end"
             >
-              <div className="relative rounded-2xl overflow-hidden border glow-effect w-full max-w-md lg:max-w-none" style={{ borderColor: '#27272a', backgroundColor: '#12121a', padding: '1rem' }}>
+              <div className="relative rounded-2xl overflow-hidden border border-border bg-card p-4 glow-effect w-full max-w-md lg:max-w-none">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#ef4444' }} />
-                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#eab308' }} />
-                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#22c55e' }} />
+                  <div className="w-3 h-3 rounded-full bg-red-500" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                  <div className="w-3 h-3 rounded-full bg-green-500" />
                 </div>
                 <div className="space-y-3">
-                  <div className="rounded-lg p-4 border" style={{ backgroundColor: '#1a1a24', borderColor: '#27272a' }}>
+                  <div className="rounded-lg p-4 bg-card border border-border">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm" style={{ color: '#94a3b8' }}>Topic</span>
-                      <span className="text-sm" style={{ color: '#10b981' }}>AI Generating...</span>
+                      <span className="text-sm text-muted-foreground">Topic</span>
+                      <span className="text-sm text-accent">AI Generating...</span>
                     </div>
-                    <p style={{ color: '#f8fafc' }} className="text-sm">Best SEO practices for WordPress blogs in 2026</p>
+                    <p className="text-foreground text-sm">Best SEO practices for WordPress blogs in 2026</p>
                   </div>
-                  <div className="rounded-lg p-4 border" style={{ backgroundColor: '#1a1a24', borderColor: '#27272a' }}>
+                  <div className="rounded-lg p-4 bg-card border border-border">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#10b981' }} />
-                      <span className="text-sm" style={{ color: '#94a3b8' }}>SEO Score: 94/100</span>
+                      <div className="w-2 h-2 rounded-full bg-accent" />
+                      <span className="text-sm text-muted-foreground">SEO Score: 94/100</span>
                     </div>
-                    <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#27272a' }}>
-                      <div className="h-full" style={{ width: '94%', background: 'linear-gradient(to right, #10b981, #06b6d4)' }} />
+                    <div className="h-2 bg-border rounded-full overflow-hidden">
+                      <div className="h-full w-[94%] bg-gradient-to-r from-accent to-accent-secondary" />
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-sm" style={{ color: '#94a3b8' }}>
-                    <Check size={16} style={{ color: '#10b981' }} />
+                  <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                    <Check size={16} className="text-accent" />
                     <span>Meta title optimized</span>
-                    <Check size={16} style={{ color: '#10b981' }} />
+                    <Check size={16} className="text-accent" />
                     <span>Meta description added</span>
-                    <Check size={16} style={{ color: '#10b981' }} />
+                    <Check size={16} className="text-accent" />
                     <span>Internal links suggested</span>
                   </div>
-                  <div className="rounded-lg p-3 text-center font-medium text-white" style={{ background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)' }}>
+                  <div className="rounded-lg p-3 text-center font-medium text-white bg-gradient-to-r from-accent to-accent-secondary">
                     ✓ Published to WordPress
                   </div>
                 </div>
               </div>
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full" style={{ backgroundColor: 'rgba(16, 185, 129, 0.2)', filter: 'blur(60px)' }} />
-              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full" style={{ backgroundColor: 'rgba(6, 182, 212, 0.2)', filter: 'blur(60px)' }} />
+              <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-accent/20 blur-3xl" />
+              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-accent-secondary/20 blur-3xl" />
             </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* Social Proof Bar */}
-      <section className="py-12" style={{ borderTop: '1px solid #27272a', borderBottom: '1px solid #27272a', backgroundColor: 'rgba(18, 18, 26, 0.5)' }}>
+      <section className="py-12 border-y border-border bg-card/50">
         <div className="container">
-          <p className="text-center mb-8" style={{ color: '#64748b' }}>Trusted by content creators worldwide</p>
+          <p className="text-center text-muted-foreground mb-8">Trusted by content creators worldwide</p>
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
             {stats.map((stat, i) => (
               <motion.div
@@ -343,10 +339,10 @@ export default function LandingPage() {
                 viewport={{ once: true }}
                 className="text-center"
               >
-                <div className="text-3xl md:text-4xl font-bold gradient-text" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                <div className="text-3xl md:text-4xl font-bold gradient-text font-outfit">
                   {stat.value}
                 </div>
-                <div className="text-sm" style={{ color: '#64748b' }}>{stat.label}</div>
+                <div className="text-muted-foreground text-sm">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -362,8 +358,8 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="grid md:grid-cols-2 gap-8"
           >
-            <div className="card p-8" style={{ borderColor: 'rgba(239, 68, 68, 0.2)', backgroundColor: 'rgba(239, 68, 68, 0.05)' }}>
-              <h3 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Outfit, sans-serif', color: '#f87171' }}>
+            <div className="card p-8 border-red-500/20 bg-red-500/5">
+              <h3 className="text-2xl font-bold mb-6 font-outfit text-red-400">
                 The Problem
               </h3>
               <ul className="space-y-4">
@@ -374,16 +370,16 @@ export default function LandingPage() {
                   "No time to optimize existing content",
                   "Manual WordPress publishing is tedious"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3" style={{ color: '#94a3b8' }}>
-                    <span style={{ color: '#f87171', marginTop: '4px' }}>✕</span>
+                  <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                    <span className="text-red-400 mt-1">✕</span>
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="card p-8" style={{ borderColor: 'rgba(16, 185, 129, 0.2)', backgroundColor: 'rgba(16, 185, 129, 0.05)' }}>
-              <h3 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Outfit, sans-serif', color: '#10b981' }}>
+            <div className="card p-8 border-accent/20 bg-accent/5">
+              <h3 className="text-2xl font-bold mb-6 font-outfit text-accent">
                 The Solution
               </h3>
               <ul className="space-y-4">
@@ -394,8 +390,8 @@ export default function LandingPage() {
                   "One-click re-optimization of existing content",
                   "Direct WordPress auto-publish - zero manual work"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3" style={{ color: '#94a3b8' }}>
-                    <span style={{ color: '#10b981', marginTop: '4px' }}>✓</span>
+                  <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                    <span className="text-accent mt-1">✓</span>
                     {item}
                   </li>
                 ))}
@@ -406,7 +402,7 @@ export default function LandingPage() {
       </section>
 
       {/* Core Features */}
-      <section id="features" className="section" style={{ backgroundColor: 'rgba(18, 18, 26, 0.3)' }}>
+      <section id="features" className="section bg-card/30">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -414,10 +410,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-outfit text-foreground">
               Everything You Need to <span className="gradient-text">Scale Content</span>
             </h2>
-            <p className="text-xl max-w-2xl mx-auto" style={{ color: '#94a3b8' }}>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Powerful features designed specifically for WordPress site owners who want to dominate search rankings.
             </p>
           </motion.div>
@@ -432,13 +428,13 @@ export default function LandingPage() {
                 transition={{ delay: i * 0.1 }}
                 className="card p-6"
               >
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%)', color: '#10b981' }}>
+                <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-4 text-accent">
                   {feature.icon}
                 </div>
-                <h3 className="text-lg font-semibold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+                <h3 className="text-lg font-semibold mb-2 font-outfit text-foreground">
                   {feature.title}
                 </h3>
-                <p className="text-sm" style={{ color: '#94a3b8' }}>
+                <p className="text-muted-foreground text-sm">
                   {feature.description}
                 </p>
               </motion.div>
@@ -456,16 +452,16 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-outfit text-foreground">
               From Topic to Published Post in <span className="gradient-text">3 Steps</span>
             </h2>
-            <p className="text-xl max-w-2xl mx-auto" style={{ color: '#94a3b8' }}>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Set up in 60 seconds. Start publishing SEO content in minutes.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-20" style={{ left: '16%', right: '16%', height: '2px', background: 'linear-gradient(to right, #10b981, #06b6d4, #10b981)' }} />
+            <div className="hidden md:block absolute top-20 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-accent via-accent-secondary to-accent" />
             
             {steps.map((step, i) => (
               <motion.div
@@ -476,15 +472,15 @@ export default function LandingPage() {
                 transition={{ delay: i * 0.2 }}
                 className="relative text-center"
               >
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 relative z-10" style={{ background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)' }}>
-                  <span className="text-2xl font-bold text-white" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent-secondary flex items-center justify-center mx-auto mb-6 relative z-10">
+                  <span className="text-2xl font-bold text-white font-outfit">
                     {step.number}
                   </span>
                 </div>
-                <h3 className="text-xl font-semibold mb-3" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+                <h3 className="text-xl font-semibold mb-3 font-outfit text-foreground">
                   {step.title}
                 </h3>
-                <p style={{ color: '#94a3b8' }}>
+                <p className="text-muted-foreground">
                   {step.description}
                 </p>
               </motion.div>
@@ -494,7 +490,7 @@ export default function LandingPage() {
       </section>
 
       {/* Demo Section */}
-      <section className="section" style={{ backgroundColor: 'rgba(18, 18, 26, 0.3)' }}>
+      <section className="section bg-card/30">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -502,10 +498,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-outfit text-foreground">
               See wp-auto-blogger in Action
             </h2>
-            <p className="text-xl max-w-2xl mx-auto" style={{ color: '#94a3b8' }}>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Powerful dashboard, intelligent editor, seamless WordPress integration.
             </p>
           </motion.div>
@@ -514,18 +510,16 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden border max-w-4xl mx-auto"
-            style={{ borderColor: '#27272a', backgroundColor: '#12121a' }}
+            className="rounded-2xl overflow-hidden border border-border bg-card max-w-4xl mx-auto"
           >
-            <div className="flex border-b" style={{ borderColor: '#27272a' }}>
+            <div className="flex border-b border-border">
               {["Dashboard", "AI Editor", "WordPress Publish"].map((tab, i) => (
                 <button
                   key={i}
-                  className="flex-1 py-4 text-sm font-medium transition-colors"
-                  style={i === 0 
-                    ? { backgroundColor: '#1a1a24', color: '#10b981', borderBottom: '2px solid #10b981' } 
-                    : { color: '#64748b' }
-                  }
+                  className={cn(
+                    "flex-1 py-4 text-sm font-medium transition-colors",
+                    i === 0 ? "bg-card text-accent border-b-2 border-accent" : "text-muted-foreground hover:text-foreground"
+                  )}
                 >
                   {tab}
                 </button>
@@ -533,19 +527,19 @@ export default function LandingPage() {
             </div>
             <div className="p-6 md:p-8">
               <div className="space-y-4">
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 rounded-lg border" style={{ backgroundColor: '#1a1a24', borderColor: '#27272a' }}>
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 rounded-lg bg-card border border-border">
                   <div className="flex items-center gap-4 mb-4 md:mb-0">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
+                    <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
                       <Check size={20} />
                     </div>
                     <div>
-                      <p className="font-medium" style={{ color: '#f8fafc' }}>10 SEO Articles This Week</p>
-                      <p className="text-sm" style={{ color: '#64748b' }}>+340% vs last month</p>
+                      <p className="font-medium text-foreground">10 SEO Articles This Week</p>
+                      <p className="text-sm text-muted-foreground">+340% vs last month</p>
                     </div>
                   </div>
                   <div className="text-left md:text-right">
-                    <p className="text-2xl font-bold" style={{ color: '#10b981' }}>94%</p>
-                    <p className="text-sm" style={{ color: '#64748b' }}>Avg SEO Score</p>
+                    <p className="text-2xl font-bold text-accent">94%</p>
+                    <p className="text-sm text-muted-foreground">Avg SEO Score</p>
                   </div>
                 </div>
                 <div className="grid md:grid-cols-3 gap-4">
@@ -554,9 +548,9 @@ export default function LandingPage() {
                     { label: "Articles Published", value: "847" },
                     { label: "Time Saved", value: "1,240 hrs" }
                   ].map((stat, i) => (
-                    <div key={i} className="p-4 rounded-lg border text-center" style={{ backgroundColor: '#1a1a24', borderColor: '#27272a' }}>
-                      <p className="text-2xl font-bold" style={{ color: '#f8fafc' }}>{stat.value}</p>
-                      <p className="text-sm" style={{ color: '#64748b' }}>{stat.label}</p>
+                    <div key={i} className="p-4 rounded-lg bg-card border border-border text-center">
+                      <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                      <p className="text-sm text-muted-foreground">{stat.label}</p>
                     </div>
                   ))}
                 </div>
@@ -575,34 +569,32 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-outfit text-foreground">
               Simple, Transparent <span className="gradient-text">Pricing</span>
             </h2>
-            <p className="text-xl mb-8" style={{ color: '#94a3b8' }}>
+            <p className="text-xl text-muted-foreground mb-8">
               Start free. Scale as you grow.
             </p>
 
-            <div className="inline-flex items-center gap-4 p-1 rounded-full border" style={{ backgroundColor: '#1a1a24', borderColor: '#27272a' }}>
+            <div className="inline-flex items-center gap-4 p-1 bg-card rounded-full border border-border">
               <button
                 onClick={() => setAnnualPricing(false)}
-                className="px-6 py-2 rounded-full text-sm font-medium transition-all"
-                style={!annualPricing 
-                  ? { backgroundColor: '#10b981', color: 'white' } 
-                  : { color: '#94a3b8' }
-                }
+                className={cn(
+                  "px-6 py-2 rounded-full text-sm font-medium transition-all",
+                  !annualPricing ? "bg-accent text-white" : "text-muted-foreground hover:text-foreground"
+                )}
               >
                 Monthly
               </button>
               <button
                 onClick={() => setAnnualPricing(true)}
-                className="px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2"
-                style={annualPricing 
-                  ? { backgroundColor: '#10b981', color: 'white' } 
-                  : { color: '#94a3b8' }
-                }
+                className={cn(
+                  "px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2",
+                  annualPricing ? "bg-accent text-white" : "text-muted-foreground hover:text-foreground"
+                )}
               >
                 Annual
-                <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}>Save 20%</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-white/20">Save 20%</span>
               </button>
             </div>
           </motion.div>
@@ -615,28 +607,30 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="card p-8 relative"
-                style={plan.popular ? { borderColor: '#10b981' } : {}}
+                className={cn(
+                  "card p-8 relative",
+                  plan.popular && "border-accent glow-effect"
+                )}
               >
                 {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full text-sm font-medium text-white" style={{ background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)' }}>
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-accent to-accent-secondary rounded-full text-sm font-medium text-white">
                     Most Popular
                   </div>
                 )}
-                <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+                <h3 className="text-xl font-bold mb-2 font-outfit text-foreground">
                   {plan.name}
                 </h3>
-                <p className="text-sm mb-4" style={{ color: '#64748b' }}>{plan.description}</p>
+                <p className="text-muted-foreground text-sm mb-4">{plan.description}</p>
                 <div className="mb-6">
-                  <span className="text-4xl font-bold" style={{ color: '#f8fafc' }}>
+                  <span className="text-4xl font-bold text-foreground">
                     ${annualPricing ? plan.annualPrice : plan.monthlyPrice}
                   </span>
-                  <span style={{ color: '#64748b' }}>/month</span>
+                  <span className="text-muted-foreground">/month</span>
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, j) => (
-                    <li key={j} className="flex items-center gap-3 text-sm" style={{ color: '#94a3b8' }}>
-                      <Check size={16} style={{ color: '#10b981', flexShrink: 0 }} />
+                    <li key={j} className="flex items-center gap-3 text-sm text-muted-foreground">
+                      <Check size={16} className="text-accent flex-shrink-0" />
                       {feature}
                     </li>
                   ))}
@@ -651,7 +645,7 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="section" style={{ backgroundColor: 'rgba(18, 18, 26, 0.3)' }}>
+      <section className="section bg-card/30">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -659,10 +653,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-outfit text-foreground">
               Loved by <span className="gradient-text">Content Creators</span>
             </h2>
-            <p className="text-xl max-w-2xl mx-auto" style={{ color: '#94a3b8' }}>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Real results from real users who&apos;ve transformed their content strategy.
             </p>
           </motion.div>
@@ -679,23 +673,23 @@ export default function LandingPage() {
               >
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(5)].map((_, j) => (
-                    <Star key={j} size={16} fill="#10b981" color="#10b981" />
+                    <Star key={j} size={16} fill="currentColor" className="text-accent" />
                   ))}
                 </div>
-                <p className="mb-6 italic" style={{ color: '#94a3b8' }}>
+                <p className="text-muted-foreground mb-6 italic">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{ background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)' }}>
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-accent-secondary flex items-center justify-center text-white font-bold">
                     {testimonial.name.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-semibold" style={{ color: '#f8fafc' }}>{testimonial.name}</p>
-                    <p className="text-sm" style={{ color: '#64748b' }}>{testimonial.role}</p>
+                    <p className="font-semibold text-foreground">{testimonial.name}</p>
+                    <p className="text-muted-foreground text-sm">{testimonial.role}</p>
                   </div>
                 </div>
-                <div className="mt-4 pt-4" style={{ borderTop: '1px solid #27272a' }}>
-                  <span className="text-sm font-medium" style={{ color: '#10b981' }}>
+                <div className="mt-4 pt-4 border-t border-border">
+                  <span className="text-accent font-medium text-sm">
                     {testimonial.results}
                   </span>
                 </div>
@@ -714,7 +708,7 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-outfit text-foreground">
               Frequently Asked <span className="gradient-text">Questions</span>
             </h2>
           </motion.div>
@@ -733,14 +727,13 @@ export default function LandingPage() {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between p-6 text-left"
                 >
-                  <span className="font-semibold pr-4" style={{ color: '#f8fafc' }}>{faq.question}</span>
-                  <ChevronDown 
-                    size={20} 
-                    className="transition-transform flex-shrink-0"
-                    style={{ 
-                      color: '#64748b',
-                      transform: openFaq === i ? 'rotate(180deg)' : 'rotate(0deg)'
-                    }}
+                  <span className="font-semibold text-foreground pr-4">{faq.question}</span>
+                  <ChevronDown
+                    size={20}
+                    className={cn(
+                      "text-muted-foreground transition-transform flex-shrink-0",
+                      openFaq === i && "rotate-180"
+                    )}
                   />
                 </button>
                 {openFaq === i && (
@@ -749,7 +742,7 @@ export default function LandingPage() {
                     animate={{ height: 'auto', opacity: 1 }}
                     className="px-6 pb-6"
                   >
-                    <p style={{ color: '#94a3b8' }}>{faq.answer}</p>
+                    <p className="text-muted-foreground">{faq.answer}</p>
                   </motion.div>
                 )}
               </motion.div>
@@ -760,7 +753,7 @@ export default function LandingPage() {
 
       {/* Final CTA */}
       <section className="section relative overflow-hidden">
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2))' }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-accent/20 to-accent-secondary/20" />
         <div className="container relative">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -768,16 +761,16 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Outfit, sans-serif', color: '#f8fafc' }}>
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 font-outfit text-foreground">
               Ready to Scale Your Content?
             </h2>
-            <p className="text-xl mb-8" style={{ color: '#94a3b8' }}>
+            <p className="text-xl text-muted-foreground mb-8">
               Join 5,000+ content creators who&apos;ve automated their SEO content with wp-auto-blogger. Start your free trial today.
             </p>
             <a href="#pricing" className="btn-primary text-lg px-8 py-4">
               Start Free Trial <ArrowRight size={24} />
             </a>
-            <p className="mt-4 text-sm" style={{ color: '#64748b' }}>
+            <p className="mt-4 text-muted-foreground text-sm">
               No credit card required. 14-day free trial.
             </p>
           </motion.div>
@@ -785,16 +778,16 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12" style={{ borderTop: '1px solid #27272a' }}>
+      <footer className="py-12 border-t border-border">
         <div className="container">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)' }}>
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-secondary flex items-center justify-center">
                 <span className="text-white font-bold text-sm">W</span>
               </div>
-              <span className="font-bold" style={{ color: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>wp-auto-blogger</span>
+              <span className="font-outfit font-bold text-foreground">wp-auto-blogger</span>
             </div>
-            <p className="text-sm" style={{ color: '#64748b' }}>
+            <p className="text-muted-foreground text-sm">
               © 2026 wp-auto-blogger. All rights reserved.
             </p>
           </div>
